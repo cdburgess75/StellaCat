@@ -11,33 +11,27 @@ The StellaCat project is a lightweight experimental portable HF antenna platform
 ```text
 KF5UUP StellaCat Doublet – v25-9-001
 
-                  12.5 ft                 12.5 ft
+          12.5 ft              12.5 ft
 
-                        \               /
-                         \             /
-                          \           /
-                           \         /
-                            \       /
-                             \     /
-                              \   /
-                               \ /
-                               | |
-                               | |
-                               | |
-                               | |
-                               | |
-                               | |
-                               | |
-                               | |
+--------------------          --------------------
+                    |        |
+                    |        |
+                    |        |
+                    |        |
+                    |        |
+                    |        |
+                    |        |
+                    |        |
+                    |        |
 
-                          9 ft open-wire
-                             feedline
+               9 ft open-wire
+                  feedline
 
-                          [ 4:1 BALUN ]
-                                 |
-                               coax
-                                 |
-                        [ TRANSCEIVER/ATU ]
+                 [ 4:1 BALUN ]
+                        |
+                      coax
+                        |
+               [ TRANSCEIVER/ATU ]
 ```
 
 ---
