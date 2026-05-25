@@ -18,11 +18,6 @@ The StellaCat project is a lightweight experimental portable HF antenna platform
 
 ---
 
-## System Diagram
-![System Diagram](path-to-your-image.png)
-
----
-
 ## Overview
 The KF5UUP StellaCat Doublet – v25-9-001 is a compact portable HF antenna system using:
 
