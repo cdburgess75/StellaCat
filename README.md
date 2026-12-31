@@ -1,122 +1,138 @@
-# KF5UUP StellaCat Doublet – v25-9-001
+# StellaCat HF Station
 
-## Table of Contents
-1. [System Diagram](#system-diagram)
-2. [Overview](#overview)
-3. [Core Specifications](#core-specifications)
-4. [Expected Band Performance](#expected-band-performance)
-5. [Design Philosophy](#design-philosophy)
-6. [Advantages](#advantages)
-7. [Construction & Deployment](#construction--deployment)
-8. [Target Audience](#target-audience)
-9. [Example Setup](#example-setup)
-10. [Revision Information](#revision-information)
-11. [License](#license)
+**Run your Icom IC-7300MK2 from any phone or computer in the house.** StellaCat turns a small Linux PC into an HF station that stays on around the clock, with one clean web page for FT8, JS8Call messages, voice nets, Winlink mail, pictures, shortwave and your logbook.
 
-## Portable Multiband HF Antenna Platform
-The StellaCat project is a lightweight experimental portable HF antenna platform focused on balanced operation, low-noise reception, multiband flexibility, and fast field deployment.
+![Voice mode: the whole 20 meter band on the waterfall, with an amber line where the radio is tuned and tuning buttons along the top](docs/screenshots/voice-wide.png)
 
----
+> **There is no download yet.** The station runs every day at its author's home, but the installer has never been tried on a blank PC. When it has, the package will be on the Releases page.
 
-## Overview
-The KF5UUP StellaCat Doublet – v25-9-001 is a compact portable HF antenna system using:
+*The call signs, contacts, messages and signals in these pictures are made up. The page is the real one.*
 
-- 25 foot balanced doublet radiator
-- 9 foot balanced feed section
-- 4:1 balun interface
-- tuner-assisted multiband operation
-- inverted-V deployment geometry
+## Who it is for
 
-The antenna is optimized for approximately 25 watts portable operation.
+- You own an **IC-7300MK2**. No other radio is supported yet, not even the original IC-7300.
+- You hold a **U.S. amateur license**. The station knows what Technician, General, Advanced and Extra may do on each band.
+- You have a spare PC you can give to the radio, and you are fine typing a few commands to install it. After that, you use the page.
 
----
+## What it does
 
-## Core Specifications
-| Parameter | Specification |
+| Mode | What you can do |
 |---|---|
-| Designation | KF5UUP StellaCat Doublet – v25-9-001 |
-| Overall Length | 25 ft |
-| Feedline Length | 9 ft balanced line |
-| Feedpoint Transformer | 4:1 Balun |
-| Configuration | Inverted-V |
-| Recommended Power | 25W |
-| Intended Use | Portable HF Multiband |
+| **FT8, FT4, FT2** | See who is calling and what each one adds to your log. Press Answer or Call CQ and the station works the contact, saves it and locks. A contact run works one station after another while you are there. |
+| **FST4** | Slow contacts for weak signals on 160 meters |
+| **LQ8, LQ4, LQ2** | New, experimental relatives of FT8 |
+| **JS8Call** | Text messages by radio, laid out like the messages app on your phone |
+| **PSK31, Olivia, RTTY, JTTY** | Typed conversations |
+| **CW** | Reads Morse and sends what you type |
+| **Voice (SSB)** | Tune, listen, jump to the next signal, find nets and note who checked in. You talk with the microphone at the radio. |
+| **FreeDV** | Digital voice, RADE V2 only. Listening only. |
+| **SSTV** | Receives pictures on 80 to 10 meters, sends them on 20, 15 and 10 |
+| **WSPR** | Hears beacons, and sends yours at 5 W when you press the button |
+| **Winlink** | Email by radio, through the ARDOP, XARA and Mercury modems |
+| **Shortwave** | Broadcast schedules, and one press to listen |
 
----
+All of them share one logbook, one map, a page of goals (states, countries, continents and grid squares), a list of the best bands right now and optional phone alerts. You can import and export your log as ADIF.
 
-## Expected Band Performance
-| Band | Expected Behavior |
-|---|---|
-| 40m | Usable regional operation |
-| 30m | Good performance |
-| 20m | Excellent |
-| 17m | Excellent |
-| 15m | Very good |
-| 12m | Good |
-| 10m | Excellent |
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/ft8.png" alt="FT8: call signs over the waterfall, and a list of stations calling, marked with new countries and states"><br><b>FT8.</b> New countries and states come first.</td>
+<td width="50%"><img src="docs/screenshots/messages.png" alt="JS8Call messages: a list of chats and one open conversation"><br><b>Messages.</b> JS8Call, laid out like a chat.</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/map.png" alt="A world map with stations worked and heard, and the part of the world where it is night"><br><b>Map.</b> Who you worked, who called you, and where it is dark.</td>
+<td><img src="docs/screenshots/home.png" alt="The home page: messages waiting for an answer and stations worth working now"><br><b>Home.</b> What needs you, and who is worth calling.</td>
+</tr>
+</table>
 
----
+<img src="docs/screenshots/phone-ft8.png" alt="FT8 on a phone" width="300">
 
-## Design Philosophy
-The StellaCat antenna platform emphasizes:
+*The same page on a phone.*
 
-- Practical field deployment
-- Balanced low-noise operation
-- Compact transportability
-- Multiband tuner flexibility
-- Lightweight portable architecture
+## What you need
 
-rather than strict single-band resonance optimization.
+- An Icom IC-7300MK2, connected to the PC by USB
+- An antenna that suits the bands you want to use
+- A 64-bit Intel or AMD PC with **Linux Mint 22 or Ubuntu 24.04**, 4 GB of memory and 9 GB of free disk. Use one with nothing important on it. A Raspberry Pi will not work.
+- Internet for the installation. After that, the radio side works without it.
 
----
+## Install
 
-## Advantages
+These steps are for the first release, which is not out yet.
 
-- Reduced common-mode noise
-- Broad multiband usability
-- Lightweight portable deployment
-- Balanced feed architecture
-- Efficient operation under high SWR conditions
+1. Download the package from the Releases page and unpack it.
+2. Open a terminal in its folder and check the PC. This changes nothing:
 
----
+   ```bash
+   sudo bash install.sh --check
+   ```
 
-## Construction & Deployment
-1. Attach the 25-foot balanced doublet radiator to the feedline.
-2. Connect the 9-foot open-wire feedline to the 4:1 Balun.
-3. Link the Balun output to your transceiver or antenna tuner via coax.
-4. Deploy the antenna in an inverted-V configuration for optimal performance.
-5. Adjust for multiband operation with an antenna tuner.
+3. Install. It asks before it changes anything, then takes 30 to 60 minutes on most PCs. If it stops, type the same line again and it picks up where it left off.
 
----
+   ```bash
+   sudo bash install.sh
+   ```
 
-## Target Audience
-This platform is ideal for:
-- Amateur radio operators seeking lightweight, portable HF antennas
-- Field operators who value speed in deployment
-- Hobbyists interested in multiband antenna versatility
+4. Open the address it shows, on a phone or computer in your home.
+5. Type the code that `sudo hf-code` shows on the station PC, and pick a password.
+6. Enter your call sign, grid square and license class.
+7. Run the radio check. **Transmit stays locked until it passes.**
 
----
+To update, unpack a newer version and run its `install.sh`. Your settings, contacts and mail are kept. `sudo hf-uninstall` removes the programs and leaves your contacts, mail and settings until you delete them yourself.
 
-## Example Setup
-### Example 1: Field Deployment
-A quick field setup example:
+## Safety: you are the control operator
 
-- **Location**: Open field with available tall supports
-- **Steps**:
-  1. Erect two vertical supports (e.g., masts or trees) 25 feet apart.
-  2. Suspend the 25-foot doublet horizontally, forming an inverted-V with the feedline.
-  3. Connect and configure using the system diagram.
+You are responsible for everything your station sends. StellaCat helps, but it does not replace you. **Stay with the station while it sends.**
 
-Include any image or video demonstrations for users.
+- **Transmit is locked** when the station starts and again after each one-press send. If you allow transmit by hand, it locks when the time runs out. The Lock button is on every page.
+- **No call sign, no transmit.** The same goes for a radio that has not passed its check.
+- **A contact run needs you there.** Every 10 minutes it asks if you are still here, and it stops if you do not answer or if you close the page.
+- **Power is held down:** 30 W for digital modes, 10 W for tuning and 5 W for WSPR.
+- **Band limits are a guide.** The page warns you when you are outside your license class. The rules are still yours to know.
+- **There is no microphone or push-to-talk on the page.** That is by design.
+- **Keep it off the internet.** Only your home network and Tailscale can open the page. Do not forward a port to it.
 
----
+## What is not proven
 
-## Revision Information
-| Revision | Description |
-|---|---|
-| v25-9-001 | Initial 25 foot radiator with 9 foot balanced feedline |
+- The installer has never been run on a blank PC.
+- The station has run with one radio, at one home.
+- FT2, FST4, LQ8, LQ4, LQ2, JTTY, Olivia and FT8's Hound setting passed tests on the bench. The build notes record no finished on-air contact with them yet.
+- SuperFox, the newer DXpedition signal, has not been tested at all.
+- Reading call signs in FreeDV was tried with a test signal and added noise.
+- The radio check and the Change radio page have been tried with stand-ins, never with a second radio.
 
----
+If you try one of these, please open an issue and say how it went.
+
+## Built on the work of others
+
+StellaCat puts a page and a transmit lock around programs that other people wrote. The installer gets each one from its own makers and checks its fingerprint. Thank you to all of them.
+
+| Part | What for | License |
+|---|---|---|
+| [WSJT-X](https://github.com/WSJTX/wsjtx) | FT8, FT4, FST4, WSPR | GPL-3.0 |
+| [WS (WSJT-X Improved)](https://sourceforge.net/projects/wsjt-x-improved/) | FT2, JTTY | GPL-3.0 |
+| [JS8Call Improved](https://github.com/JS8Call-improved/JS8Call-improved) | JS8 messages | GPL-3.0 |
+| fldigi | PSK31, RTTY, Olivia, CW | GPL-3.0 |
+| QSSTV | Pictures | GPL-3.0 |
+| [QLog](https://github.com/foldynl/QLog) | Logbook | GPL-3.0 |
+| [Pat](https://github.com/la5nta/pat) | Winlink mail | MIT |
+| [ardopcf](https://github.com/pflarue/ardop) | ARDOP modem | MIT |
+| [Mercury](https://github.com/Rhizomatica/mercury) | HF modem | GPL-3.0 |
+| [XARA](https://github.com/anelson/xara) | HF modem | MIT |
+| [Hamlib](https://github.com/Hamlib/Hamlib) | Radio control | LGPL-2.1, programs GPL-2.0 |
+| [voacapl](https://github.com/jawatson/voacapl) | Propagation forecast | U.S. government work, with two GPL-3.0 tools |
+| [rade_c](https://github.com/freedv/rade_c) and rade_text | FreeDV | BSD-2-Clause |
+| Opus | The voice inside FreeDV | BSD-3-Clause |
+| [noVNC](https://github.com/novnc/noVNC) | Program windows in the page | MPL-2.0 |
+| [lq_lib](https://github.com/lquesada/lq_lib) by HB9IPH | LQ8, LQ4, LQ2 | MIT |
+| GridTracker 2 shapes | Map outlines | BSD-3-Clause |
+| EiBi | Shortwave schedule | Free to use and share |
+
+Icom, Winlink, VARA and the other names belong to their owners. This project is not connected with any of them.
 
 ## License
-Experimental amateur radio project documentation.
+
+Not chosen yet. Until there is a LICENSE file here, the usual copyright rules apply: please ask before you copy or share this.
+
+## Also here: the StellaCat Doublet
+
+This repository began as the home of the **KF5UUP StellaCat Doublet**, a 25 foot portable antenna for 40 to 10 meters. The full guide is in [antenna/](antenna/README.md). It is for about 25 W, so keep the power down if you use it with this station.
