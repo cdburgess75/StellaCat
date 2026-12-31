@@ -131,7 +131,9 @@ Icom, Winlink, VARA and the other names belong to their owners. This project is 
 
 ## License
 
-Not chosen yet. Until there is a LICENSE file here, the usual copyright rules apply: please ask before you copy or share this.
+The station's own code and this page are under the [GNU General Public License, version 3](LICENSE) (GPL-3.0). You may use, change and share them. If you share a changed version, you must share its source code under the same license. There is no warranty.
+
+The programs listed above keep their own licenses. The antenna guide in `antenna/` is not covered by this license: please ask before you copy it.
 
 ## Also here: the StellaCat Doublet
 
